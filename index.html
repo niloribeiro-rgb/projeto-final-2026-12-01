@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto final</title>
+    <script src="js/q8.js" defer></script>
+
+    <!-- type="module" faz nao funcionar o onclick-->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+    <!--quetao8-->
+    <div id="containerContainerTarefas">
+        <div id="containerEditarECriar">
+            <div id="q8divTituloFuncao">
+                <h4>Criar tarefa</h4>
+            </div>
+
+            <input type="text" id="q8titulo" placeholder="Titulo">
+            <textarea id="q8descricao" placeholder="Descricao"></textarea>
+            <select id="q8prioridade">
+                <option value="alta">prioridade alta</option>
+                <option value="media">prioridade media</option>
+                <option value="baixa">prioridade baixa</option>
+            </select>
+            <input type="date" id="q8inputPrazo">
+            <hr>
+            <div id="q8divBotao">
+                <button onclick="q8criarOUmudarTarefa('criar')">Tarefa +</button>
+            </div>
+        </div>
+
+        <div id="containerMostrarTarefas">
+            <br>
+            <h4>Tarefas</h4>
+            <select id="q8selectOrdem">
+                <option value="ordenarPrazo">Ordenar por prazo</option>
+                <option value="ordenarPrioridade">Ordenar por prioridade</option>
+            </select>
+            <div id="q8container"></div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
