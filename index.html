@@ -13,15 +13,13 @@
 
 <body>
 
-
-    <!--quetao8-->
     <div id="containerContainerTarefas">
         <div id="containerEditarECriar">
             <div id="q8divTituloFuncao">
                 <h4>Criar tarefa</h4>
             </div>
 
-            <input type="text" id="q8titulo" placeholder="Titulo">
+            <input type="text" maxlength="50" id="q8titulo" placeholder="Titulo">
             <textarea id="q8descricao" placeholder="Descricao"></textarea>
             <select id="q8prioridade">
                 <option value="alta">prioridade alta</option>
@@ -34,9 +32,16 @@
                 <button onclick="q8criarOUmudarTarefa('criar')">Tarefa +</button>
             </div>
         </div>
+        <hr class="hrVertical">
         <div id="containerMostrarTarefas">
             <br>
             <h4>Tarefas</h4>
+            <select id="q8selectFiltrar">
+                <option value="todas">Todas</option>
+                <option value="filtrarPendentes">Filtar por pendentes</option>
+                <option value="filtrarConcluidas">Filtar por concluidas</option>
+                <option value="filtrarAtrazadas">Filtar por atrazadas</option>
+            </select>
             <select id="q8selectOrdem">
                 <option value="ordenarPrazo">Ordenar por prazo</option>
                 <option value="ordenarPrioridade">Ordenar por prioridade</option>
