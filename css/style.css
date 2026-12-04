@@ -13,12 +13,7 @@ body{
     background-size: cover;*/
     background-color: var(--corFundoTemaClaro);
 }
-hr{
-    width: 90%;
-    margin: 10px;
-    border: none;
-    border-bottom: 1px solid black;
-}
+
 
 .hrVertical{
     width: 1px;
@@ -34,7 +29,7 @@ hr{
     display: flex;
     padding: 10px;
     height: 100vh;
-    gap: 2px;
+    gap: 5px;
 }
 
 button {
@@ -43,13 +38,14 @@ button {
     background-color: black;
     border: none;
     font-weight: bold;
-    /* border-radius: 5px; */
+    border-radius: 5px;
 
 }
 
 select{
     padding: 10px;
     width: min-content;
+    border: 1px solid var(--bordaContorno);
 }
 
 /* CONTAINER EDITAR E CRIAR */
@@ -58,12 +54,11 @@ select{
     display: flex;
     box-sizing: border-box;
     /* padding: 10px; */
-    border: 1px solid black;
+    border: 1px solid var(--bordaContorno);
     border-radius: 10px;
     flex-direction: column;
     min-width: 250px;
     /* ageitar depois */
-    height: 90%;
     align-items: center;
     gap: 3px;
     background-color: var(--corFundoEscuro);
@@ -88,7 +83,7 @@ select{
     padding: 10px;
     box-sizing: border-box;
     background-color: transparent;
-    border: 1px solid ;
+    border: 1px solid var(--bordaContorno);
 }
 
 
@@ -97,14 +92,14 @@ select{
     width: 100%;
     box-sizing: border-box;
     background-color: transparent;
-    border: 1px solid ;
+    border: 1px solid var(--bordaContorno);
 }
 
 #containerEditarECriar select {
     padding: 10px;
     width: 100%;
     background-color: transparent;
-    border: 1px solid ;
+    border: 1px solid var(--bordaContorno);
 }
 
 #containerEditarECriar button {
@@ -120,7 +115,7 @@ select{
     display: flex;
     box-sizing: border-box;
     /* padding: 10px; */
-    border: 1px solid black;
+    border: 1px solid var(--bordaContorno);
     border-radius: 10px;
     flex-direction: column;
     width: 100%;
@@ -178,6 +173,7 @@ select{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
     gap: 10px;
+    padding: 10px;
 }
 
 /*TAREFA BOX*/
@@ -420,5 +416,9 @@ input[type="checkbox"]{
         flex-direction: column;
         width: 100%;
         box-sizing: border-box;
+    }
+
+    select{
+        width: 100%;
     }
 }

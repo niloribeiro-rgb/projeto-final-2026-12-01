@@ -1,5 +1,5 @@
 let tarefas = [
-  {id:0, titulo:"terminar a abençuada atividade do tecnico", descricao:"q5, q6, q7, q8, q9 , q10", statusProridade:"alta",  prazo:"2026-11-29", statusConcluida:false}
+  { id: 0, titulo: "terminar a abençuada atividade do tecnico", descricao: "q5, q6, q7, q8, q9 , q10", statusProridade: "alta", prazo: "2026-11-29", statusConcluida: false }
 ]
 let geradorId = 0
 
@@ -13,19 +13,22 @@ function q8gerenciarLocalStorage(tipo) {
   }
   if (tipo == 'pull') {
     geradorId = localStorage.getItem('createId')
-    tarefas = JSON.parse(localStorage.getItem('tasks'))
-    console.log("puchado do localStorage")
-     q8atualizarTarefas()
+    if (geradorId != null) {
+      console.log(geradorId)
+      tarefas = JSON.parse(localStorage.getItem('tasks'))
+      console.log("puchado do localStorage")
+      q8atualizarTarefas()
+    }
   }
 }
 // q8 seria oque ficaria fora de todas as funcoes
-  q8()
+q8()
 function q8() {
-  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem} = q8pegarElementos('elementos')
+  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = q8pegarElementos('elementos')
   selectOrdem.addEventListener('change', () => {
     console.log(selectOrdem.value)
     q8atualizarTarefas()
-    
+
   })
   selectFiltrar.addEventListener('change', () => {
     console.log(selectFiltrar.value)
@@ -39,12 +42,12 @@ function q8pegarElementos(tipo) {
   const textareaDescricao = document.querySelector(`#q8descricao`)
   const selectPrioridade = document.querySelector(`#q8prioridade`)
   const inputPrazo = document.querySelector(`#q8inputPrazo`)
-  
+
   const container = document.querySelector(`#q8container`)
 
   const selectFiltrar = document.querySelector(`#q8selectFiltrar`)
   const selectOrdem = document.querySelector(`#q8selectOrdem`)
-  
+
   let titulo = inputTitulo.value
   let descricao = textareaDescricao.value
   let prioridade = selectPrioridade.value
@@ -52,18 +55,18 @@ function q8pegarElementos(tipo) {
   let filtro = selectFiltrar.value
   let ordem = selectOrdem.value
   if (tipo == 'elementos') {
-    return { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem}
+    return { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem }
   }
   if (tipo == 'values') {
-    return {titulo,descricao, prioridade ,prazo, filtro, ordem}
+    return { titulo, descricao, prioridade, prazo, filtro, ordem }
   }
   if (tipo == 'container') {
     return container
   }
 }
 
-function q8criarOUmudarTarefa(acao, index,idMudar) {
-  let {titulo,descricao, prioridade ,prazo, filtro, ordem} = q8pegarElementos('values')
+function q8criarOUmudarTarefa(acao, index, idMudar) {
+  let { titulo, descricao, prioridade, prazo, filtro, ordem } = q8pegarElementos('values')
   if (titulo == "") {
     alert("escreva titulo")
     return
@@ -79,14 +82,14 @@ function q8criarOUmudarTarefa(acao, index,idMudar) {
   if (acao == 'criar') {
     geradorId++
     let id = geradorId
-    console.log(geradorId+"id: "+id )
-    tarefas.push({id:id, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false })
+    console.log(geradorId + "id: " + id)
+    tarefas.push({ id: id, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false })
     console.log(tarefas.length)
     limparPreenchimento()
-    
+
   }
-  if (acao == 'mudar') { 
-    tarefas[index] = {id: idMudar, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false }
+  if (acao == 'mudar') {
+    tarefas[index] = { id: idMudar, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false }
     console.log("alterado")
     q8mudarModo('criar')
   }
@@ -99,7 +102,7 @@ function q8encontarId(id) {
   if (indexId == -1) {
     console.log("nao existe mais tarefa com id")
   }
-  console.log("index do id da tarefa = "+indexId)
+  console.log("index do id da tarefa = " + indexId)
   return indexId
 }
 
@@ -107,11 +110,11 @@ function q8encontarId(id) {
 function q8atualizarTarefas() {
   console.log("visualização atualizada")
   let container = q8pegarElementos('container')
-  let {titulo,descricao, prioridade ,prazo, filtro, ordem} = q8pegarElementos('values')
+  let { titulo, descricao, prioridade, prazo, filtro, ordem } = q8pegarElementos('values')
 
   let html = "Sem nenhuma tarefa"
   if (tarefas.length != 0) {
-     // Organizacao
+    // Organizacao
     let ordemDasTarefas = ""
     if (ordem == 'ordenarPrioridade') {
       ordemDasTarefas = Q8organizarPorPrioridade()
@@ -134,15 +137,15 @@ function q8atualizarTarefas() {
       ordemDasTarefasFiltrada = filtrarAtrazadas(ordemDasTarefas)
     }
     html = ""
-  // html = `<table>`
-  // html += `<tr>
-  // <th>titulo</th>
-  // <th>descricao</th>
-  // <th>prioridade</th>
-  // <th>prazo</th>
-  // <th>status</th>
-  // <th>editar</th>`
-  //   html += `</tr>`
+    // html = `<table>`
+    // html += `<tr>
+    // <th>titulo</th>
+    // <th>descricao</th>
+    // <th>prioridade</th>
+    // <th>prazo</th>
+    // <th>status</th>
+    // <th>editar</th>`
+    //   html += `</tr>`
     if (ordemDasTarefasFiltrada != "") {
       let checked = ""
       ordemDasTarefasFiltrada.forEach((tarefa, index) => {
@@ -163,7 +166,7 @@ function q8atualizarTarefas() {
             </div>
             <textarea class="descricao" readOnly>${tarefa.descricao}</textarea>
             <div class="infoBox">
-                <input type="text" class="indexBox" value="#${index+1}" readonly>
+                <input type="text" class="indexBox" value="#${index + 1}" readonly>
                 <input type="date" class="dateOnlyRead" value="${tarefa.prazo}" readonly>
                 <input type="text" class="prioridadeBox" value="${tarefa.statusProridade}" readonly>
                 
@@ -175,7 +178,7 @@ function q8atualizarTarefas() {
                 <span class="checkMarkText"></span>
             </label>
         </div>`
-    
+
         // html += `</tr>`
       })
     }
@@ -224,13 +227,13 @@ function Q8organizarPorPrioridade() {
   let tarefasPrioridadeMedia = tarefas.filter(tarefa => tarefa.statusProridade.includes('media'))
   let tarefasPrioridadeBaixa = tarefas.filter(tarefa => tarefa.statusProridade.includes('baixa'))
 
-  console.log(tarefasPrioridadeAlta.length +" "+ tarefasPrioridadeMedia.length +" " + tarefasPrioridadeBaixa.length)
+  console.log(tarefasPrioridadeAlta.length + " " + tarefasPrioridadeMedia.length + " " + tarefasPrioridadeBaixa.length)
   let tarefasOrganizadasPrioridade = []
   tarefasPrioridadeAlta.forEach(terefa => {
     tarefasOrganizadasPrioridade.push(terefa)
   })
   tarefasPrioridadeMedia.forEach(terefa => {
-     tarefasOrganizadasPrioridade.push(terefa)
+    tarefasOrganizadasPrioridade.push(terefa)
   })
   tarefasPrioridadeBaixa.forEach(terefa => {
     tarefasOrganizadasPrioridade.push(terefa)
@@ -243,9 +246,9 @@ function Q8organizarPorPrioridade() {
 function addTarefasNumData(tipo, tarefasOrganizada) {
   let base = tarefas
   if (tipo == 'jaOrganizado') {
-  base = tarefasOrganizada
-  }  
-  
+    base = tarefasOrganizada
+  }
+
   let ano = 0
   let mes = 0
   let dia = 0
@@ -263,13 +266,13 @@ function addTarefasNumData(tipo, tarefasOrganizada) {
 function q8organizarPorPrazo() {
   let tarefasNumData = addTarefasNumData('naoOrganizado')
   tarefasNumData.sort((tarefaA, tarefaB) => tarefaB.numAnoMesDia - tarefaA.numAnoMesDia)
-  console.log(`Organizado por prazo (${tarefasNumData[0].prazo} ate ${tarefasNumData[tarefasNumData.length-1].prazo})`)
+  console.log(`Organizado por prazo (${tarefasNumData[0].prazo} ate ${tarefasNumData[tarefasNumData.length - 1].prazo})`)
   return tarefasNumData
 }
 
 function q8mudarStatusConcluida(id) {
   let index = q8encontarId(id)
-  console.log("checkbox "+index)
+  console.log("checkbox " + index)
   // ! iverte o valor de uma variavel booleana
   tarefas[index].statusConcluida = !tarefas[index].statusConcluida
   q8atualizarTarefas()
@@ -277,16 +280,16 @@ function q8mudarStatusConcluida(id) {
 
 function q8deletar(id) {
   let index = q8encontarId(id)
-  tarefas.splice(index,1)
-  console.log("deletar " + index)  
+  tarefas.splice(index, 1)
+  console.log("deletar " + index)
   q8atualizarTarefas()
 }
 
 function q8editar(id) {
   let index = q8encontarId(id)
-  q8mudarModo('editar', index,id)
-  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem} = q8pegarElementos('elementos')
-  console.log("editar "+index)
+  q8mudarModo('editar', index, id)
+  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = q8pegarElementos('elementos')
+  console.log("editar " + index)
   inputTitulo.value = tarefas[index].titulo
   textareaDescricao.value = tarefas[index].descricao
   selectPrioridade.value = tarefas[index].statusProridade
@@ -296,7 +299,7 @@ function q8editar(id) {
 
 function q8mudarModo(tipo, index, id) {
   const containerTituloFuncao = document.querySelector(`#q8divTituloFuncao`)
-   const containerBotao = document.querySelector(`#q8divBotao`)
+  const containerBotao = document.querySelector(`#q8divBotao`)
   if (tipo == 'editar') {
     containerTituloFuncao.innerHTML = `<h4>editar tarefa</h4>`
     containerBotao.innerHTML = `<button onclick="q8criarOUmudarTarefa('mudar', ${index},${id})">Salvar</button>
@@ -305,12 +308,12 @@ function q8mudarModo(tipo, index, id) {
   if (tipo == 'criar') {
     containerTituloFuncao.innerHTML = `<h4>Cadastrar tarefa</h4>`
     containerBotao.innerHTML = `<button onclick="q8criarOUmudarTarefa('criar')">Criar tarefa</button>`
-   limparPreenchimento()
+    limparPreenchimento()
   }
 }
 function limparPreenchimento() {
-  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem} = q8pegarElementos('elementos')
-  
+  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = q8pegarElementos('elementos')
+
   inputTitulo.value = ""
   textareaDescricao.value = ""
   selectPrioridade.value = 'media'
