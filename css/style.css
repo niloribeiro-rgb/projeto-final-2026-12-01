@@ -111,6 +111,10 @@ select{
     width: 100%;
 }
 
+#q8divBotao{
+    overflow: hidden;
+}
+
 /* CONTAINER MOSTRAR TAREFAS */
 #containerMostrarTarefas{
     display: flex;
@@ -121,10 +125,54 @@ select{
     flex-direction: column;
     width: 100%;
     /* ageitar depois */
-    height: 90%;
     gap: 3px;
     background-color: var(--corFundoEscuro);
 }
+
+/*radio*/
+/* Container principal em Flexbox */
+.grupo-filtros {
+    display: flex;
+    flex-wrap: wrap; /* Quebra linha se a tela for pequena */
+}
+
+.botao-filtro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    background-color: #ffffff; /* Fundo branco */
+    color: #000000;            /* Texto preto */
+    border: 1px solid #d9d9d9; /* Borda cinza clara */
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease; /* Animação suave */
+    user-select: none;
+}
+
+/* Oculta completamente o input de rádio nativo */
+.botao-filtro input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* Efeito ao passar o mouse por cima (hover) nas opções não selecionadas */
+.botao-filtro:hover {
+    border-color: #000000;
+}
+
+/* QUANDO O RADIO ESTIVER SELECIONADO (:checked) */
+/* Usamos o seletor :has() para estilizar o label pai quando o input dentro dele estiver marcado */
+.botao-filtro:has(input:checked) {
+    background-color: #000000; /* Fundo preto */
+    color: #ffffff;            /* Texto branco */
+    border-color: #000000;     /* Borda preta */
+}
+/*radio*/
 
 #q8container{
     display: grid;
@@ -365,4 +413,12 @@ input[type="checkbox"]{
 /* 3. Muda o texto de "Concluir" para "Concluído" */
 .checkBoxCustomizada input:checked ~ .checkMarkText::after {
     content: "Concluído";
+}
+
+@media(max-width:600px){
+    #containerContainerTarefas{
+        flex-direction: column;
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
